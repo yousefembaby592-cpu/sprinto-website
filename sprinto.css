@@ -1,0 +1,571 @@
+@import url('https://fonts.googleapis.com/css2?family=Kufam:ital,wght@0,400..900;1,400..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: linear-gradient(45deg, #1a0033, #000000);
+    width: 100%;
+    min-height: 100vh;
+    padding-top: 140px; 
+    font-family: "Kufam", sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+   content: "";
+   position: fixed;
+   z-index: -1;
+   height: 600px; 
+   width: 600px;
+   top: -200px;   
+   left: -200px;  
+   background-color: rgba(148, 0, 247, 0.6);
+   border-radius: 50%;
+   filter: blur(100px); 
+   box-shadow: 0 0 100px rgb(148, 0, 247);
+   pointer-events: none;
+}
+
+body::after {
+   content: "";
+   position: fixed;
+   z-index: -1;
+   height: 600px;
+   width: 600px;
+   bottom: -200px;
+   right: -200px;  
+   background-color: rgba(241, 207, 13, 0.6);
+   border-radius: 50%;
+   filter: blur(100px);
+   box-shadow: 0 0 100px #fdd700;
+   pointer-events: none;
+}
+
+header {
+    background-color: rgba(96, 97, 97, 0.521);
+    width: calc(100% - 40px);
+    border: 2px solid rgba(138, 135, 143, 0.555);
+    position: fixed;
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    left: 20px;
+    right: 20px;
+    top: 10px;
+    z-index: 900;
+    padding: 10px 60px; 
+    border-radius: 50px;
+    min-height: 80px; 
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    width: 110px;
+    height: 50px;
+}
+
+.navi a {
+    text-decoration: none;
+    color: aliceblue;
+    font-size: 1.2em;
+    padding-left: 25px;
+    transition: color 0.3s;
+}
+
+.navi a:hover {
+    color: blueviolet;
+}
+
+.main {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    flex-wrap: wrap;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.02));
+    border: 2px solid rgba(138, 135, 143, 0.555);
+    backdrop-filter: blur(50px);
+    padding: 70px;
+    margin: 30px auto; 
+    border-radius: 60px;
+    width: calc(100% - 40px);
+}
+
+.main2 {
+    width: calc(100% - 200px);
+}
+
+.main > div {
+    flex: 1;            
+    min-width: 350px;  
+    padding: 20px;
+}
+
+.testimg2 {
+    width: 100%;
+    max-width: 900px;   
+    height: auto;       
+    display: block;
+    border-radius: 20px;
+    margin: 0 auto;     
+}
+
+h1 {
+    color: aliceblue;
+    text-align: right;
+    font-size: 38px;
+    line-height: 1.6;   
+    font-weight: 700;
+    text-shadow: 
+        -1.5px -1.5px 0 #000,  
+         1.5px -1.5px 0 #000,
+        -1.5px  1.5px 0 #000,
+         1.5px  1.5px 0 #000;
+}
+
+.mainslinder {
+    overflow: hidden;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.034), rgba(255, 255, 255, 0.02));
+    border: 2px solid rgba(138, 135, 143, 0.342);
+    backdrop-filter: blur(50px);
+    padding: 40px;
+    margin: 100px 20px; 
+    border-radius: 60px;
+}
+
+.maincard {
+    display: flex;
+    width: max-content; 
+    gap: 25px;
+    animation: scrollInfinite 30s linear infinite;
+    transition: transform 0.6s ease-out; 
+}
+
+.maincard.is-paused {
+    animation-play-state: paused !important;
+}
+
+.card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(240, 248, 255, 0.192);
+    backdrop-filter: blur(10px);
+    max-width: 320px;
+    border-radius: 25px; 
+    border: 3px solid white; 
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-25px) scale(1.05);
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(148, 0, 247, 0.4); 
+    box-shadow: 0 20px 40px rgba(148, 0, 247, 0.3); 
+    cursor: pointer;
+}
+
+.testimg {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 22px 22px 0px 0px; 
+}
+
+.upcard {
+    padding: 50px;
+    flex-grow: 1;
+    background-image: 
+        linear-gradient(rgb(85, 1, 182), black), 
+        linear-gradient(180deg, rgb(247, 230, 3), rgb(109, 102, 1)); 
+    background-origin: padding-box, border-box;
+    background-clip: padding-box, border-box;
+    border: 6px solid transparent;
+    border-radius: 0px 0px 22px 22px;
+}
+
+h2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: aliceblue;
+    font-size: 80px;
+    padding-bottom: 50px;
+    text-shadow: 
+        -1.5px -1.5px 0 #000,  
+         1.5px -1.5px 0 #000,
+        -1.5px  1.5px 0 #000,
+         1.5px  1.5px 0 #000;
+}
+
+h3, p {
+    color: aliceblue;
+}
+
+.courses {
+    overflow: hidden;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.034), rgba(255, 255, 255, 0.02));
+    border: 2px solid rgba(138, 135, 143, 0.342);
+    backdrop-filter: blur(50px);
+    padding: 60px;
+    margin: 100px 20px; 
+    border-radius: 60px;
+}
+
+.carousel-wrapper {
+    position: relative;
+    width: 100%;
+    height: 680px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.maincardcor {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cardcor {
+    position: absolute;
+    width: 340px;
+    border-radius: 25px; 
+    border: 3px solid white; 
+    background-color: rgba(240, 248, 255, 0.192);
+    backdrop-filter: blur(10px);
+    overflow: hidden;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), 
+                filter 0.6s ease, 
+                opacity 0.6s ease,
+                z-index 0.6s ease;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+    transform: translateX(0) scale(0.5);
+}
+
+.cardcor.active {
+    opacity: 1;
+    z-index: 10;
+    transform: translateX(0) scale(1.15);
+    filter: blur(0px);
+    pointer-events: auto;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+
+.cardcor.left {
+    opacity: 0.7;
+    z-index: 5;
+    transform: translateX(-120%) scale(0.85);
+    filter: blur(5px);
+}
+
+.cardcor.right {
+    opacity: 0.7;
+    z-index: 5;
+    transform: translateX(120%) scale(0.85);
+    filter: blur(5px);
+}
+
+.testimg3 {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+}
+
+.upcard3 {
+    padding: 30px 20px;
+    border-radius: 0px 0px 22px 22px;
+    background-image: 
+        linear-gradient(rgb(93, 10, 189), black), 
+        linear-gradient(180deg, rgb(247, 230, 3), rgb(109, 102, 1)); 
+    background-origin: padding-box, border-box;
+    background-clip: padding-box, border-box;
+    border-top: 5px solid transparent;
+    text-align: center;
+}
+
+.nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: #000000;
+    border: 4px solid #f7e603;
+    font-size: 55px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 20;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+.nav-btn:hover {
+    background-color: #9e03f7;
+    color: #190129;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.prev-btn { left: 15px; }
+.next-btn { right: 15px; }
+
+.contactus {
+    overflow: hidden;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.034), rgba(255, 255, 255, 0.02));
+    border: 2px solid rgba(138, 135, 143, 0.342);
+    backdrop-filter: blur(50px);
+    padding: 30px;
+    margin: 100px 20px; 
+    border-radius: 60px;
+}
+
+.contactcards {
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 20px;
+    text-align: center;
+}
+
+.contactcards a {
+    text-decoration: none;
+    display: inline-block;
+}
+
+.contcard {
+    padding: 70px;
+    width: 400px;
+    margin: 20px;
+    border: 6px solid transparent; 
+    background-image: 
+        linear-gradient(rgb(85, 1, 182), rgb(20, 2, 29)), 
+        linear-gradient(180deg, rgb(247, 230, 3), rgb(109, 102, 1)); 
+    background-origin: padding-box, border-box;
+    background-clip: padding-box, border-box;
+    border-radius: 25px;
+    transition: transform 0.3s ease;
+}
+
+.contcard:hover {
+    transform: scale(1.1);
+}
+
+.icon {
+    color: #000;
+    font-size: 120px;
+    padding: 20px;
+}
+
+h4 {
+    color: white;
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.feacp {
+    font-size: 15px;
+}
+
+@keyframes scrollInfinite {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); } 
+}
+
+
+@media (max-width: 768px) {
+    body {
+        padding-top: 170px; 
+    }
+
+    header {
+        padding: 15px 20px; 
+        flex-direction: column; 
+        gap: 15px;
+        border-radius: 30px;
+    }
+
+    header.scrolled {
+        min-height: 50px;
+        padding: 5px 20px;
+        gap: 0;
+    }
+
+    header.scrolled .logo {
+        width: 80px;
+        height: 35px;
+    }
+
+    header.scrolled .navi {
+        opacity: 0;
+        visibility: hidden;
+        height: 0;
+        overflow: hidden;
+        margin: 0;
+    }
+
+    .navi {
+        display: flex;
+        flex-wrap: wrap; 
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .navi a {
+        font-size: 1rem; 
+        padding-left: 0;  
+    }
+
+    h1, h2 {
+        font-size: 32px !important;
+        text-align: center !important;
+        padding-bottom: 25px !important;
+    }
+
+    .main {
+        width: calc(100% - 20px); 
+        padding: 20px 15px; 
+        border-radius: 35px;
+    }
+
+    .main > div {
+        min-width: 100%; 
+        padding: 10px 0;
+    }
+
+    .mainslinder {
+        padding: 30px 10px;
+        margin: 40px 10px;
+        border-radius: 35px;
+    }
+
+    .card {
+        width: 220px; 
+    }
+
+    .upcard {
+        padding: 15px; 
+    }
+
+    .card:hover {
+        transform: translateY(-10px) scale(1.02); 
+    }
+
+    .courses {
+        padding: 30px 10px;
+        margin: 40px 10px;
+        border-radius: 35px;
+    }
+
+    .carousel-wrapper {
+        height: 480px;
+    }
+
+    .cardcor {
+        width: 240px;
+    }
+
+    .testimg3 {
+        height: 240px; 
+    }
+
+    .upcard3 {
+        padding: 20px 15px;
+    }
+
+    .upcard3 h3 {
+        font-size: 18px;
+    }
+
+    .upcard3 p {
+        font-size: 14px;
+    }
+
+    .cardcor.left {
+        transform: translateX(-65%) scale(0.8);
+        opacity: 0.4;
+    }
+
+    .cardcor.right {
+        transform: translateX(65%) scale(0.8);
+        opacity: 0.4;
+    }
+
+    .courses .nav-btn {
+        display: none !important;
+    }
+
+    
+    .contactus {
+        padding: 30px 10px !important;
+        margin: 40px 10px !important;
+        border-radius: 35px !important;
+    }
+
+    .contactcards {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 0 !important;
+        gap: 20px !important;
+    }
+
+    .contactcards a {
+        width: 100% !important;
+        max-width: 280px !important;
+    }
+
+    .contactcards a .contcard {
+        width: 100% !important;
+        height: 260px !important;   
+        padding: 20px !important;
+        margin: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border-radius: 25px !important;
+    }
+
+    .contcard .icon {
+        font-size: 50px !important;
+        padding: 5px !important;
+        margin: 0 !important;
+        line-height: 1 !important;
+    }
+
+    .contcard h4 {
+        font-size: 22px !important;
+        margin: 10px 0 5px 0 !important;
+        line-height: 1.2 !important;
+    }
+
+    .contcard p, 
+    .contcard .feacp {
+        font-size: 13px !important;
+        margin: 0 !important;
+        line-height: 1.3 !important;
+    }
+}
